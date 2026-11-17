@@ -48,22 +48,21 @@ Start a new Claude Code session. Claude picks the skill when your request matche
 
 ## SDLC skills
 
-The `sdlc/` folder holds three skills based on the [AI-Native SDLC Playbook](https://academy.claude.com/courses/ai-native-sdlc-playbook). Each one writes one artifact of the chain `intent.md` → `spec.md` → `plan.md`, and PR review later checks the diff against the spec and the plan.
+The `sdlc/` folder holds two skills based on the [AI-Native SDLC Playbook](https://academy.claude.com/courses/ai-native-sdlc-playbook). Each one writes one artifact of the chain `intent.md` → `spec.md`, and PR review later checks the diff against the spec.
 
 | Skill | Stage | Writes | Input |
 |---|---|---|---|
 | `sdlc-intent` | Plan | `intent.md` | a brainstorm, ticket, or incident |
 | `sdlc-spec` | Design | `spec.md` | approved `intent.md` |
-| `sdlc-plan` | Build | `plan.md` | approved `spec.md`, run in plan mode |
 
-By default each feature has one folder, `features/<feature-slug>/`, in the product repository. The three files live there together with everything else about the feature: mockups, decisions, notes.
+By default each feature has one folder, `features/<feature-slug>/`, in the product repository. Both files live there together with everything else about the feature: mockups, decisions, notes.
 
 ### Enable the SDLC skills
 
 Run this from the root of the cloned repository. It creates one symlink per skill in your Claude Code skills directory:
 
 ```bash
-for skill in intent spec plan; do
+for skill in intent spec; do
   mkdir -p ~/.claude/skills/sdlc-$skill
   ln -sf "$(pwd)/sdlc/$skill/SKILL.md" ~/.claude/skills/sdlc-$skill/SKILL.md
 done
@@ -75,6 +74,6 @@ Check the result:
 ls -l ~/.claude/skills/sdlc-*/SKILL.md
 ```
 
-Start a new Claude Code session. The skills load on demand: Claude picks `sdlc-intent`, `sdlc-spec`, or `sdlc-plan` when your request matches its description, and you can call one directly with `/sdlc-intent`, `/sdlc-spec`, or `/sdlc-plan`. Because the files are symlinks, pulling the repo updates the installed skills immediately.
+Start a new Claude Code session. The skills load on demand: Claude picks `sdlc-intent` or `sdlc-spec` when your request matches its description, and you can call one directly with `/sdlc-intent` or `/sdlc-spec`. Because the files are symlinks, pulling the repo updates the installed skills immediately.
 
 To disable a skill, remove its folder from `~/.claude/skills/`.

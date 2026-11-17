@@ -64,11 +64,11 @@ Do third-party loss adjusters need access too?
 - **Do not resolve open questions yourself.** A listed unknown is more useful than a hidden assumption.
 - **Do not invent open questions.** If nothing is unknown, leave out the open questions section.
 - **Keep the author's voice and vocabulary.** Correct grammar only.
-- **No implementation details.** File names, libraries, and tables belong in `spec.md` and `plan.md`.
+- **No implementation details.** File names, libraries, and tables belong in `spec.md`.
 
 ## Storage
 
-Every feature has one folder under `features/` in the product repository, named with a short kebab-case slug. All information about the feature lives there: `intent.md`, later `spec.md` and `plan.md`, and any other material such as mockups, decisions, or notes. If the feature folder already exists, put `intent.md` into it.
+Every feature has one folder under `features/` in the product repository, named with a short kebab-case slug. All information about the feature lives there: `intent.md`, later `spec.md`, and any other material such as mockups, decisions, or notes. If the feature folder already exists, put `intent.md` into it.
 
 ```
 features/<feature-slug>/
